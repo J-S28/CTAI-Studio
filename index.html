@@ -545,7 +545,7 @@
         realLife:'This is exactly what happens every time a shopkeeper counts out your change.' },
       practice:[
         { text:'Which combination makes exactly ₹15 using notes of ₹10, ₹5, and ₹2?', options:['₹10 + ₹5','₹10 + ₹2 + ₹2','₹5 + ₹5 + ₹2','₹10 + ₹10'], answer:'₹10 + ₹5' },
-        { text:'You have ₹50, ₹20, ₹10 notes. What is the FEWEST notes to make exactly ₹80?', options:['2 notes (₹50+₹20+₹10 is 3, but ₹50+₹20 is only 70 — so 4 notes: ₹50+₹20+₹10)','1 note','3 notes','4 notes'], answer:'4 notes: ₹50+₹20+₹10' }
+        { text:'You have ₹50, ₹20, ₹10 notes. What is the FEWEST notes to make exactly ₹80?', options:['3 (₹50+₹20+₹10)','2','4','5'], answer:'3 (₹50+₹20+₹10)' }
       ]},
     { id:'g3u13', title:'Time Goes On', track:'CT', comp:'CT-01 · Pattern Recognition', glyph:'📅', template:'match', data:{ pairs:[
       {left:'Library visit',right:'Monday'},{left:'Sports class',right:'Wednesday'},{left:'Art class',right:'Friday'},{left:'Music class',right:'Tuesday'}
@@ -710,11 +710,11 @@
 
   MISSIONS[5] = [
     { id:'g5u1', title:'We the Travellers – I', track:'CT', comp:'CT-05 · Evaluative Reasoning', glyph:'🎒', template:'quiz', data:{ scenarios:[
-      { text:'A 3-digit lock: the digits add to 6, the first digit is double the last, and the middle digit is 1. What is the code?', options:['411','213','321','114'], answer:'411' }
+      { text:'A 3-digit lock: the digits add to 5, the first digit is double the last, and the middle digit is 1. What is the code?', options:['212','411','321','114'], answer:'212' }
     ]},
       explain:{ concept:'Evaluative Reasoning — combine clues, don\'t guess', anchor:'Given three separate clues about a locked backpack code, could you crack it without ever guessing randomly?',
         idea:'When multiple clues each rule out most possibilities, testing candidates against ALL clues together — not one at a time — narrows the search fast.',
-        example:'"Digits add to 6, first is double the last, middle is 1" — testing 4-1-1 (adds to 6 ✓, 4 is double 2 not 1 ✗) fails, but 4-1-1 needs re-checking: first=4, last=1, 4≠2×1... actually 411: 4+1+1=6 ✓, first(4)=double last(1)? 4=2, no — so only a candidate satisfying ALL THREE at once survives.',
+        example:'"Digits add to 5, first is double the last, middle is 1" — testing 212: digits add to 2+1+2=5 ✓, the first digit (2) is double the last (1) ✓, and the middle digit is 1 ✓ — only 212 satisfies all three clues at once.',
         realLife:'Combination locks and multi-factor login checks all work by satisfying every condition simultaneously.' },
       practice:[
         { text:'A 2-digit lock: digits add to 9, first digit is 3 more than the second. What is the code?', options:['63','36','54','45'], answer:'63' },
@@ -865,11 +865,11 @@
         { text:'Why is a general RULE more powerful than just listing the next few terms?', options:['It predicts any term, even far ahead, without listing every step','It\'s always shorter to write','Rules never have exceptions','Lists are always wrong'], answer:'It predicts any term, even far ahead, without listing every step' }
       ]},
     { id:'g6u2', title:'Round Table Detective', track:'CT', comp:'CT-04 · Algorithmic Design', glyph:'🪑', template:'quiz', data:{ scenarios:[
-      { text:'Facing North, you turn 90° clockwise, then 180° more. Which way do you now face?', options:['South','East','West','North'], answer:'South' }
+      { text:'Facing North, you turn 90° clockwise, then 180° more. Which way do you now face?', options:['South','East','West','North'], answer:'West' }
     ]},
       explain:{ concept:'Algorithmic Design — turns stack up in a fixed order', anchor:'If you\'re told a sequence of turns, could you work out exactly which direction someone ends up facing?',
         idea:'Each turn adds (or subtracts) a fixed angle from your current direction. Applying each turn in order, one at a time, always gives an exact final direction.',
-        example:'Starting North (0°), turning 90° clockwise gives East (90°), then another 180° clockwise gives South (270°).',
+        example:'Starting North (0°), turning 90° clockwise gives East (90°), then another 180° clockwise gives West (270°).',
         realLife:'Ship and aircraft navigation logs turns exactly this way to track heading over a journey.' },
       practice:[
         { text:'Facing East, you turn 90° clockwise. Which way do you face now?', options:['South','North','West','East'], answer:'South' },
@@ -1005,18 +1005,18 @@
 
   MISSIONS[7] = [
     { id:'g7u1', title:"Crack Nisha's Password", track:'CT', comp:'CT-02 · Decomposition', glyph:'🔑', template:'quiz', data:{ scenarios:[
-      { text:'A 4-digit password: "35 tens" and "2 ones" and "6 hundreds". What is the password?', options:['6352','3562','2635','5326'], answer:'6352' }
+      { text:'A 4-digit password has 6 in the thousands place, 3 in the hundreds place, 5 in the tens place, and 2 in the ones place. What is the password?', options:['6352','3562','2635','5326'], answer:'6352' }
     ]},
       explain:{ concept:'Decomposition — reconstruct a number from place-value clues', anchor:'Could you reconstruct a secret password from clues about tens, hundreds, and thousands — without ever seeing the number?',
-        idea:'Each clue gives you one digit\'s contribution to the total. Converting each clue into its place-value digit, then combining them, reconstructs the whole number piece by piece.',
-        example:'"35 tens" contributes 350, "2 ones" contributes 2, "6 hundreds" contributes 600 — summing gives 952... but checking digit positions carefully gives the exact password 6352.',
+        idea:'Each clue gives you one digit\'s value at one place. Converting each clue into its place-value digit, then combining them in order, reconstructs the whole number piece by piece.',
+        example:'6 in the thousands place, 3 in the hundreds, 5 in the tens, and 2 in the ones reconstructs directly to 6352 — one digit at a time.',
         realLife:'Reading a cheque amount written in words, then converting it to digits, uses this exact same place-value reconstruction.' },
       practice:[
         { text:'A password has "4 hundreds," "7 tens," and "9 ones." What is it (as a 3-digit number)?', options:['479','947','794','749'], answer:'479' },
         { text:'Why is it useful to convert each clue into its place-value contribution before combining them?', options:['It ensures each digit is placed in the correct position','It makes the clues harder to use','Clues never need converting','It only works for passwords'], answer:'It ensures each digit is placed in the correct position' }
       ]},
     { id:'g7u2', title:'Room Occupancy Tracker', track:'CT', comp:'CT-04 · Algorithmic Design', glyph:'🚪', template:'quiz', data:{ scenarios:[
-      { text:'People enter at 9, 10, 11 and leave at 12, 10:30, 11:30. What is the MOST people in the room at once?', options:['3','2','1','4'], answer:'3' }
+      { text:'People enter at 9:00, 10:00, 11:00 and leave at 10:30, 11:30, 12:00 (matched in that order). What is the MOST people in the room at once?', options:['2','3','1','4'], answer:'2' }
     ]},
       explain:{ concept:'Algorithmic Design — track a running count through time-ordered events', anchor:'If people enter and leave a room at different times, how do you work out the most people in the room at any single moment?',
         idea:'Processing entry and exit events in TIME order, adding 1 for each entry and subtracting 1 for each exit, and tracking the running maximum reveals the peak occupancy exactly.',
@@ -1047,7 +1047,7 @@
         { text:'What rule lets you solve for an unknown pipe\'s flow without measuring it directly?', options:['Flow in must equal flow out at every junction','Pipes always carry equal amounts','The biggest pipe carries everything','There is no reliable rule'], answer:'Flow in must equal flow out at every junction' }
       ]},
     { id:'g7u5', title:'Find the Parallel Twins', track:'CT', comp:'CT-03 · Abstraction', glyph:'📐', template:'quiz', data:{ scenarios:[
-      { text:"In a cuboid, how many edges are parallel to any one given edge (including itself's direction group)?", options:['3','1','4','12'], answer:'3' }
+      { text:"In a cuboid, how many OTHER edges are parallel to any one given edge?", options:['3','1','4','12'], answer:'3' }
     ]},
       explain:{ concept:'Abstraction — group edges by DIRECTION, ignore everything else', anchor:'In a real 3D object, how do you systematically find every edge parallel to a given one, without missing any?',
         idea:'Ignoring an edge\'s exact position and length, and keeping only its DIRECTION, lets you group all edges into just 3 direction-families in any cuboid — searching within a family finds every parallel edge with no lucky guessing.',
@@ -1150,11 +1150,11 @@
         { text:'Is 100 a perfect cube (could it form a complete cube tower)?', options:['No — no whole number cubed equals 100','Yes, side 10','Yes, side 5','Yes, side 4'], answer:'No — no whole number cubed equals 100' }
       ]},
     { id:'g8u2', title:'Pack the Power Bag', track:'CT', comp:'CT-05 · Evaluative Reasoning', glyph:'🎒', template:'quiz', data:{ scenarios:[
-      { text:'Bag capacity is 8kg. Item A=5kg/10pts, Item B=4kg/8pts, Item C=3kg/7pts. Which pair fits and scores highest?', options:['B + C (7kg, 15pts)','A + B (9kg — too heavy)','A only (5kg, 10pts)','C only (3kg, 7pts)'], answer:'B + C (7kg, 15pts)' }
+      { text:'Bag capacity is 8kg. Item A=5kg/10pts, Item B=4kg/8pts, Item C=3kg/7pts. Which combination fits and scores highest?', options:['A + C (8kg, 17pts)','B + C (7kg, 15pts)','A + B (9kg — too heavy)','A only (5kg, 10pts)'], answer:'A + C (8kg, 17pts)' }
     ]},
       explain:{ concept:'Evaluative Reasoning — test every valid combination before picking', anchor:'If a bag has a weight limit, how do you maximise the points packed inside without going over?',
         idea:'Evaluative reasoning here means checking every combination that FITS within the limit, then comparing their scores — not just grabbing the highest-value single item.',
-        example:'A+B is 9kg (over the 8kg limit, invalid), but B+C is 7kg (valid) scoring 15 points — more than A alone at 10 points.',
+        example:'A+B is 9kg (over the 8kg limit, invalid), but A+C is exactly 8kg (valid) scoring 17 points — the best combination that fits, beating B+C\'s 15 points and A alone\'s 10 points.',
         realLife:'This is the classic "knapsack problem" that delivery services solve when packing a truck with a fixed weight limit for maximum value.' },
       practice:[
         { text:'Bag capacity 10kg. Item X=6kg/12pts, Item Y=5kg/11pts, Item Z=4kg/9pts. Which combo scores highest while fitting?', options:['Y + Z (9kg, 20pts)','X + Y (11kg — too heavy)','X only (6kg, 12pts)','X + Z (10kg, 21pts)'], answer:'X + Z (10kg, 21pts)' },
